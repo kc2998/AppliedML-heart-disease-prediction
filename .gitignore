@@ -1,0 +1,46 @@
+# OS
+.DS_Store
+
+# Editor / IDE
+.Rhistory
+*.swp
+*~
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Notebook backups
+*.ipynb.bak
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+
+# Assignment PDF (not our work)
+_A1__*.pdf
+
+# Report source (kept local)
+report.tex
+
+# Original zip (data already extracted)
+heart_disease_data.zip
+
+# Environment scripts (user specific)
+setup_env.sh
+
+# Superseded individual figures (report uses composite figures only)
+figures/fig06_*.pdf
+figures/fig07_*.pdf
+figures/fig08_*.pdf
+figures/fig09_*.pdf
+figures/fig10_*.pdf
+figures/fig11_*.pdf
+figures/fig12_*.pdf
