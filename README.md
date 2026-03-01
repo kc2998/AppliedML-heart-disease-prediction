@@ -24,12 +24,29 @@ The [UCI Heart Disease dataset](https://archive.ics.uci.edu/dataset/45/heart+dis
 
 ## Figures
 
-The report includes four composite figures:
+### Figure 1: Data Overview
 
-1. **Data overview**: class distribution after binary recoding, and a correlation heatmap showing all 16 features (derived features marked with asterisks)
-2. **Hyperparameter tuning**: sensitivity curves for GaussianNB, BernoulliNB, Ridge, and LASSO across 25 candidates each
-3. **Model evaluation**: confusion matrices for the best generative (GaussianNB) and discriminative (Ridge) models, ROC curves for all five models, and prediction distributions for the three regression variants
-4. **Coefficients**: side by side comparison of OLS, Ridge, and LASSO coefficient vectors showing how regularization shrinks and sparsifies the model
+Binary class distribution after recoding (54/46 split) with original severity grades visible, and a correlation heatmap showing all 16 features. Derived features are marked with asterisks. Orange indicates positive correlation with disease; purple indicates negative.
+
+![Data Overview](figures/report_fig1_data_overview.png)
+
+### Figure 2: Hyperparameter Tuning
+
+Sensitivity curves for GaussianNB, BernoulliNB, Ridge, and LASSO across 25 log spaced candidates each. GaussianNB shows steep improvement with increasing var_smoothing; the sklearn default falls in the low performance region. BernoulliNB exhibits a broad plateau. LASSO collapses sharply at high alpha as all coefficients are zeroed out.
+
+![Hyperparameter Tuning](figures/report_fig2_hyperparameter_tuning.png)
+
+### Figure 3: Model Evaluation
+
+Confusion matrices for the best generative (GaussianNB) and discriminative (Ridge) models, ROC curves with AUC for all five models, and prediction distributions for the three regression variants showing bimodal class separation and OLS predictions exceeding [0, 1].
+
+![Model Evaluation](figures/report_fig3_model_evaluation.png)
+
+### Figure 4: Coefficients
+
+OLS, Ridge, and LASSO coefficient vectors side by side, showing how regularization progressively shrinks and sparsifies the model. LASSO drives five coefficients to exactly zero, including the two collinear derived features. The derived exercise risk score (marked with *) survives selection with one of the largest coefficients.
+
+![Coefficients](figures/report_fig4_coefficients.png)
 
 ## Repository Structure
 
@@ -37,7 +54,6 @@ The report includes four composite figures:
 .
 ├── README.md
 ├── hw1_heart_disease.ipynb    # Complete pipeline (runnable)
-├── report.tex                 # LaTeX source for the PDF report
 ├── heart_disease_data/        # UCI Cleveland dataset
 │   └── processed.cleveland.data
 └── figures/
@@ -59,4 +75,4 @@ pip install numpy pandas matplotlib seaborn scikit-learn jupyter
 jupyter notebook hw1_heart_disease.ipynb
 ```
 
-All figures are regenerated on a full notebook run. The report can be compiled with any LaTeX distribution (`pdflatex report.tex`).
+All figures are regenerated on a full notebook run.
